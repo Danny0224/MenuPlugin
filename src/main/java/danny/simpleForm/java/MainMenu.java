@@ -13,11 +13,11 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-public class JavaMenu implements InventoryHolder {
+public class MainMenu implements InventoryHolder {
 
     private final Inventory inventory;
 
-    public JavaMenu() {
+    public MainMenu() {
         inventory = Bukkit.createInventory(this, 54, Component.text("伺服器選單", NamedTextColor.BLUE));
 
         inventory.setItem(20,

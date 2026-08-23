@@ -1,13 +1,21 @@
 package danny.simpleForm.events;
 
-import danny.simpleForm.java.MainMenu;
-import org.bukkit.Sound;
+import danny.simpleForm.SimpleForm;
+import net.ess3.api.IEssentials;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.player.PlayerSwapHandItemsEvent;
 
-public class OpenMenu implements Listener {
+public class SneakOpenMenu implements Listener {
+
+    private final SimpleForm simpleForm;
+    private final IEssentials essentials;
+
+    public SneakOpenMenu(SimpleForm simpleForm, IEssentials essentials) {
+        this.simpleForm = simpleForm;
+        this.essentials = essentials;
+    }
 
     @EventHandler
     public void OpenJavaMenu(PlayerSwapHandItemsEvent event) {
@@ -17,8 +25,7 @@ public class OpenMenu implements Listener {
             return;
         }
 
-        player.playSound(player.getLocation(), Sound.ITEM_BOOK_PAGE_TURN, 0.5f, 1.0f);
-        MainMenu menu = new MainMenu();
-        player.openInventory(menu.getInventory());
+        OpenMenu openMenu = new OpenMenu(simpleForm, essentials, player);
+        openMenu.open();
     }
 }

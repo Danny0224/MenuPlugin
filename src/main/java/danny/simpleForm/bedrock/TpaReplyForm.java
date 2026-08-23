@@ -5,10 +5,10 @@ import org.bukkit.entity.Player;
 import org.geysermc.cumulus.form.Form;
 import org.geysermc.cumulus.form.ModalForm;
 
-public class TpaForm {
+public class TpaReplyForm {
     private final Form form;
 
-    public TpaForm(TPARequestEvent event) {
+    public TpaReplyForm(TPARequestEvent event) {
         Player requesterPlayer = event.getRequester().getPlayer();
         Player targetPlayer = event.getTarget().getBase();
 

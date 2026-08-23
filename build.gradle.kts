@@ -3,13 +3,22 @@ plugins {
     id("xyz.jpenilla.run-paper") version "3.0.2"
 }
 
+group = "danny"
+version = "1.0"
+description = "這是一款適用於java與GeyserMC的選單插件"
+
 repositories {
     mavenCentral()
     maven("https://repo.papermc.io/repository/maven-public/")
+    maven("https://repo.essentialsx.net/releases")
+    maven("https://repo.opencollab.dev/main/")
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:26.1.2.build.+")
+    compileOnly("io.papermc.paper:paper-api:26.2.build.+")
+    compileOnly("net.essentialsx:EssentialsX:2.21.2")
+    compileOnly("org.geysermc.geyser:api:2.10.0-SNAPSHOT")
+    compileOnly("org.geysermc.floodgate:api:2.2.5-SNAPSHOT")
 }
 
 java {
@@ -18,17 +27,37 @@ java {
 
 tasks {
     runServer {
-        // Configure the Minecraft version for our task.
-        // This is the only required configuration besides applying the plugin.
-        // Your plugin's jar (or shadowJar if present) will be used automatically.
-        minecraftVersion("26.1.2")
-        jvmArgs("-Xms2G", "-Xmx2G")
+        minecraftVersion("26.2")
+
+        jvmArgs(
+            "-Xms2G",
+            "-Xmx2G",
+            "-Dfile.encoding=UTF-8",
+            "-Dsun.stdout.encoding=UTF-8",
+            "-Dsun.stderr.encoding=UTF-8"
+        )
     }
 
     processResources {
-        val props = mapOf("version" to version, "description" to project.description)
+        filteringCharset = "UTF-8"
+
+        val props = mapOf(
+            "version" to project.version.toString(),
+            "description" to project.description
+        )
+
+        inputs.properties(props)
+
         filesMatching("plugin.yml") {
             expand(props)
         }
     }
+}
+
+tasks.withType<JavaCompile>().configureEach {
+    options.encoding = "UTF-8"
+}
+
+tasks.withType<Javadoc>().configureEach {
+    options.encoding = "UTF-8"
 }

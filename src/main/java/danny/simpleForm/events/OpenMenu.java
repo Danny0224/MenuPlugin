@@ -1,15 +1,22 @@
-package danny.simpleForm.java;
+package danny.simpleForm.events;
 
+import danny.simpleForm.SimpleForm;
 import danny.simpleForm.bedrock.MainForm;
+import danny.simpleForm.java.MainMenu;
+import net.ess3.api.IEssentials;
 import org.bukkit.Sound;
 import org.bukkit.entity.Player;
 import org.geysermc.floodgate.api.FloodgateApi;
 import org.geysermc.geyser.api.GeyserApi;
 
 public class OpenMenu {
-    Player player;
+    private final SimpleForm simpleForm;
+    private final Player player;
+    private final IEssentials essentials;
 
-    public OpenMenu(Player player) {
+    public OpenMenu(SimpleForm simpleForm, IEssentials essentials, Player player) {
+        this.simpleForm = simpleForm;
+        this.essentials = essentials;
         this.player = player;
     }
 
@@ -29,7 +36,7 @@ public class OpenMenu {
     }
 
     public void handleBedrock() {
-        MainForm mainForm = new MainForm();
+        MainForm mainForm = new MainForm(simpleForm, essentials ,player);
         FloodgateApi.getInstance().sendForm(player.getUniqueId(), mainForm.getForm());
     }
 }

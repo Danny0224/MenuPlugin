@@ -1,4 +1,4 @@
-package danny.simpleForm;
+package danny.simpleForm.commands;
 
 import net.ess3.api.IEssentials;
 import net.ess3.api.IUser;

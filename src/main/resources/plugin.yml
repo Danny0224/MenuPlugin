@@ -8,3 +8,14 @@ load: POSTWORLD
 
 authors: [ Danny0224 ]
 website: danny0224.com
+
+depend:
+  - Essentials
+  - Geyser-Spigot
+  - floodgate
+
+commands:
+  menu:
+    description: "開啟選單"
+  ping:
+    description: "測試延遲"
