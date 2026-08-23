@@ -1,0 +1,10 @@
+name: SimpleForm
+description: $description
+version: '${version}'
+
+main: danny.simpleForm.SimpleForm
+api-version: '26.1.2'
+load: POSTWORLD
+
+authors: [ Danny0224 ]
+website: danny0224.com
